@@ -191,7 +191,7 @@ function render(){
   const c=calc(k),now=new Date();
   const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),daysLeft=dim-now.getDate()+1;
   const pct=c.total?Math.min(100,c.spent/c.total*100):0;
-  const avgFace=c.avg==null?null:Math.round(c.avg);
+  const avgFace=c.avg==null?null:c.avg<1.5?1:c.avg<2.5?2:3;
   $('#view').innerHTML=header()+`
   ${isNow?'':`<div class="banner"><span>Looking back · ${mLabel(k)}</span><button data-act="now">Back to now</button></div>`}
   <section class="hero">
@@ -203,7 +203,7 @@ function render(){
       <div class="stat"><div class="k">Spent</div><div class="n">${gbp(c.spent)}</div></div>
       ${isNow?`<div class="stat"><div class="k">Per day</div><div class="n">${gbp(Math.max(0,c.left)/daysLeft,true)}</div><div class="small muted">${daysLeft} day${daysLeft===1?'':'s'} left</div></div>`
              :`<div class="stat"><div class="k">Spends</div><div class="n">${c.spends.length}</div></div>`}
-      <div class="stat"><div class="k">Smile</div><div class="n" style="display:flex;align-items:center;gap:6px">${avgFace?`<span style="width:22px;height:22px;display:inline-block">${face(avgFace,faceColor(avgFace))}</span>${c.avg.toFixed(1)}`:'<span class="muted">–</span>'}</div></div>
+      <div class="stat"><div class="k">Rating</div><div class="n" style="display:flex;align-items:center">${avgFace?`<span style="width:34px;height:34px;display:inline-block;margin-top:-2px">${face(avgFace,faceColor(avgFace))}</span>`:'<span class="muted">–</span>'}</div></div>
     </div>
   </section>
 
